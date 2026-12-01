@@ -7,4 +7,6 @@ const distDir = path.join(rootDir, "dist");
 
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
-copyFileSync(path.join(rootDir, "index.js"), path.join(distDir, "index.js"));
+['index.js', 'LICENSE', 'package.json', 'README.md'].forEach((file) => {
+  copyFileSync(path.join(rootDir, file), path.join(distDir, file));
+});
